@@ -4,8 +4,19 @@ def executar_operacoes_numeros():
     print("\n=== MDC, MMC, DIV e MOD ===")
 
     # Entrada
-    a = int(input("Digite o primeiro número: "))
-    b = int(input("Digite o segundo número: "))
+    while True:
+        try:
+            a = int(input("Digite o primeiro número: "))
+            b = int(input("Digite o segundo número: "))
+
+            if b == 0:
+                print("O segundo número não pode ser zero.")
+                continue
+
+            break
+
+        except ValueError:
+            print("Digite apenas números inteiros.")
 
     # Guardar originais
     x = a
@@ -52,7 +63,7 @@ def executar_operacoes_numeros():
         passo += 1
 
     # MDC
-    mdc = a
+    mdc = abs(a)
 
     print("\n=== MDC ENCONTRADO ===")
     print(f"MDC = {mdc}")
@@ -64,11 +75,11 @@ def executar_operacoes_numeros():
     print("\nSubstituindo valores:")
     print(f"MMC = ({x} x {y}) // {mdc}")
 
-    multiplicacao = x * y
+    multiplicacao = abs(x * y)
 
     print(f"MMC = {multiplicacao} // {mdc}")
 
-    mmc = multiplicacao // mdc
+    mmc = multiplicacao // mdc if mdc != 0 else 0
 
     print(f"MMC = {mmc}")
 

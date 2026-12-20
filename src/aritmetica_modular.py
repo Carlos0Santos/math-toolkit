@@ -1,4 +1,12 @@
 
+def ler_inteiro(mensagem):
+    while True:
+        try:
+            return int(input(mensagem))
+        except ValueError:
+            print("Digite apenas números inteiros.")
+
+
 def calcular_inverso(a, n):
     t = 0
     novo_t = 1
@@ -21,7 +29,13 @@ def executar_aritmetica_modular():
 
     print("\n=== ARITMÉTICA MODULAR EM Zn ===")
 
-    n = int(input("Digite o valor de n: "))
+    while True:
+        n = ler_inteiro("Digite o valor de n: ")
+
+        if n > 0:
+            break
+
+        print("O valor de n deve ser maior que zero.")
 
     print("\n=== TABELA DA ADIÇÃO MODULAR ===\n")
 
@@ -31,7 +45,7 @@ def executar_aritmetica_modular():
         linha = []
 
         for j in range(n):
-            print(f"calculando {i}+{j} MOD {n}")
+            print(f"Calculando {i}+{j} MOD {n}")
             linha.append((i + j) % n)
 
         tabela.append(linha)
@@ -49,7 +63,7 @@ def executar_aritmetica_modular():
         linha = []
 
         for j in range(n):
-            print(f"Calculando {i}*{j}MOD {n}")
+            print(f"Calculando {i}*{j} MOD {n}")
             linha.append((i * j) % n)
 
         tabela.append(linha)
@@ -61,8 +75,8 @@ def executar_aritmetica_modular():
 
     print("\n=== VERIFICAÇÃO DE CONGRUÊNCIA ===")
 
-    a = int(input("Digite o valor de a: "))
-    b = int(input("Digite o valor de b: "))
+    a = ler_inteiro("Digite o valor de a: ")
+    b = ler_inteiro("Digite o valor de b: ")
 
     resto_a = a % n
     resto_b = b % n
@@ -83,7 +97,7 @@ def executar_aritmetica_modular():
 
     print("\n=== INVERSO MULTIPLICATIVO EM Zn ===")
 
-    numero = int(input("Digite o número para calcular o inverso: "))
+    numero = ler_inteiro("Digite o número para calcular o inverso: ")
 
     inverso = calcular_inverso(numero, n)
 
